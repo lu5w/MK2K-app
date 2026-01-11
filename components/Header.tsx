@@ -11,18 +11,26 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ user, activeTab, setActiveTab, onLogout }) => {
   return (
-    <header className="glass sticky top-0 z-50 px-4 md:px-0">
+    <header className="glass sticky top-0 z-50 px-4 md:px-0 border-b border-white/20">
       <div className="max-w-4xl mx-auto h-20 flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <img
-  src="/logo.png"
-  alt="MK2K"
-  className="w-12 h-12 rounded-2xl shadow-lg shadow-black/10"
-/>
+          {/* Enhanced Logo Container */}
+          <div className="relative w-12 h-12 rounded-2xl overflow-hidden shadow-lg shadow-red-900/20 bg-[#9B1C1C] flex items-center justify-center border border-white/10 transition-transform hover:scale-105 active:scale-95 cursor-pointer">
+            <svg viewBox="0 0 100 100" className="w-10 h-10 drop-shadow-sm">
+              {/* Hair/Head Silhouette */}
+              <path d="M30,65 L28,55 L35,50 L42,42 L50,40 L58,42 L65,50 L72,55 L70,65 Q50,75 30,65 Z" fill="#000" />
+              <circle cx="50" cy="62" r="18" fill="#F5CBA7" />
+              {/* Spiky Hair Bits */}
+              <path d="M32,58 L25,65 L35,62 M68,58 L75,65 L65,62 M50,42 L45,35 L55,35 Z" fill="#000" />
+              {/* The Hat */}
+              <path d="M15,62 Q50,45 85,62 L85,66 Q50,49 15,66 Z" fill="#E5C07B" />
+              <path d="M35,50 Q50,25 65,50" fill="#E5C07B" stroke="#E5C07B" strokeWidth="1" />
+              <path d="M35,52 Q50,45 65,52" fill="none" stroke="#9B1C1C" strokeWidth="4" />
+            </svg>
           </div>
           <div>
             <h1 className="font-extrabold text-xl tracking-tight text-slate-900 leading-none">MK2K</h1>
-            <p className="text-[10px] uppercase tracking-widest text-slate-400 font-bold mt-1">رحلة الانضباط للزل</p>
+            <p className="text-[10px] uppercase tracking-widest text-slate-400 font-bold mt-1">Discipline Engine</p>
           </div>
         </div>
 

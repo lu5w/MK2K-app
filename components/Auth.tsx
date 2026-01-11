@@ -77,14 +77,25 @@ const Auth: React.FC<AuthProps> = ({ onLogin }) => {
     <div className="min-h-screen flex items-center justify-center p-6 bg-slate-50">
       <div className="max-w-md w-full animate-in fade-in zoom-in-95 duration-700">
         <div className="text-center mb-10">
-          <div className="bg-gradient-to-br from-slate-800 to-black text-white w-20 h-20 rounded-[1.75rem] flex items-center justify-center font-black text-4xl shadow-2xl shadow-black/30 mx-auto mb-6">
-            MK
+          {/* Centered Premium Logo */}
+          <div className="relative bg-[#9B1C1C] text-white w-28 h-28 rounded-[2.5rem] flex items-center justify-center shadow-2xl shadow-red-900/30 mx-auto mb-6 transition-all hover:rotate-2 hover:scale-105">
+            <svg viewBox="0 0 100 100" className="w-20 h-20 drop-shadow-2xl">
+              {/* Hair/Head Silhouette */}
+              <path d="M30,65 L28,55 L35,50 L42,42 L50,40 L58,42 L65,50 L72,55 L70,65 Q50,75 30,65 Z" fill="#000" />
+              <circle cx="50" cy="62" r="18" fill="#F5CBA7" />
+              {/* Spiky Hair Bits */}
+              <path d="M32,58 L25,65 L35,62 M68,58 L75,65 L65,62 M50,42 L45,35 L55,35 Z" fill="#000" />
+              {/* The Hat */}
+              <path d="M15,62 Q50,45 85,62 L85,66 Q50,49 15,66 Z" fill="#E5C07B" />
+              <path d="M35,50 Q50,25 65,50" fill="#E5C07B" stroke="#E5C07B" strokeWidth="1" />
+              <path d="M35,52 Q50,45 65,52" fill="none" stroke="#9B1C1C" strokeWidth="4" />
+            </svg>
           </div>
-          <h1 className="text-3xl font-black text-slate-900 mb-1">MK2K</h1>
-          <p className="text-slate-500 font-bold text-sm uppercase tracking-widest">Discipline Engine</p>
+          <h1 className="text-4xl font-black text-slate-900 mb-1 tracking-tight">MK2K</h1>
+          <p className="text-slate-500 font-bold text-xs uppercase tracking-[0.3em] ml-1">Discipline Engine</p>
         </div>
 
-        <div className="glass p-10 rounded-[2.5rem] apple-shadow">
+        <div className="glass p-10 rounded-[3rem] apple-shadow border border-white/40">
           <h2 className="text-2xl font-black text-slate-800 mb-8 text-center">
             {mode === 'login' && 'تسجيل الدخول'}
             {mode === 'signup' && 'إنشاء حساب جديد'}
@@ -99,7 +110,7 @@ const Auth: React.FC<AuthProps> = ({ onLogin }) => {
                   type="text" 
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full h-14 px-6 rounded-2xl bg-white border border-slate-100 focus:border-slate-400 outline-none font-bold text-center transition-all"
+                  className="w-full h-14 px-6 rounded-2xl bg-white border border-slate-100 focus:border-slate-400 outline-none font-bold text-center transition-all shadow-sm"
                   placeholder="الاسم الكامل"
                   required
                 />
@@ -112,7 +123,7 @@ const Auth: React.FC<AuthProps> = ({ onLogin }) => {
                   type="email" 
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full h-14 px-6 rounded-2xl bg-white border border-slate-100 focus:border-slate-400 outline-none font-bold text-center transition-all"
+                  className="w-full h-14 px-6 rounded-2xl bg-white border border-slate-100 focus:border-slate-400 outline-none font-bold text-center transition-all shadow-sm"
                   placeholder="البريد الإلكتروني"
                   required
                   disabled={mode === 'forgot' && success.includes('التحقق')}
@@ -126,7 +137,7 @@ const Auth: React.FC<AuthProps> = ({ onLogin }) => {
                   type="password" 
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full h-14 px-6 rounded-2xl bg-white border border-slate-100 focus:border-slate-400 outline-none font-bold text-center transition-all"
+                  className="w-full h-14 px-6 rounded-2xl bg-white border border-slate-100 focus:border-slate-400 outline-none font-bold text-center transition-all shadow-sm"
                   placeholder="كلمة المرور"
                   required
                 />
@@ -139,7 +150,7 @@ const Auth: React.FC<AuthProps> = ({ onLogin }) => {
                   type="password" 
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full h-14 px-6 rounded-2xl bg-white border border-slate-100 focus:border-slate-400 outline-none font-bold text-center transition-all"
+                  className="w-full h-14 px-6 rounded-2xl bg-white border border-slate-100 focus:border-slate-400 outline-none font-bold text-center transition-all shadow-sm"
                   placeholder="كلمة المرور الجديدة"
                   required
                   autoFocus
@@ -147,8 +158,8 @@ const Auth: React.FC<AuthProps> = ({ onLogin }) => {
               </div>
             )}
 
-            {error && <p className="text-red-500 text-xs font-bold text-center bg-red-50 py-2 rounded-xl border border-red-100">{error}</p>}
-            {success && <p className="text-emerald-600 text-xs font-bold text-center bg-emerald-50 py-2 rounded-xl border border-emerald-100">{success}</p>}
+            {error && <p className="text-red-500 text-xs font-bold text-center bg-red-50 py-3 rounded-xl border border-red-100 animate-shake">{error}</p>}
+            {success && <p className="text-emerald-600 text-xs font-bold text-center bg-emerald-50 py-3 rounded-xl border border-emerald-100">{success}</p>}
 
             <button 
               type="submit"
@@ -166,16 +177,16 @@ const Auth: React.FC<AuthProps> = ({ onLogin }) => {
               <>
                 <button 
                   onClick={() => { setMode('forgot'); setError(''); setSuccess(''); }}
-                  className="text-slate-400 text-xs font-black hover:text-slate-900 transition-colors uppercase tracking-widest"
+                  className="text-slate-400 text-xs font-black hover:text-slate-900 transition-colors uppercase tracking-[0.2em]"
                 >
                   نسيت كلمة المرور؟
                 </button>
-                <div className="h-px bg-slate-100 w-1/2 mx-auto"></div>
+                <div className="h-px bg-slate-100 w-1/3 mx-auto"></div>
                 <button 
                   onClick={() => { setMode('signup'); setError(''); setSuccess(''); }}
-                  className="text-slate-900 text-sm font-black transition-colors"
+                  className="text-slate-900 text-sm font-black transition-colors hover:text-blue-600"
                 >
-                  إنشاء حساب جديد
+                  ليس لديك حساب؟ اشترك مجاناً
                 </button>
               </>
             )}
