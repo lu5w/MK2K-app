@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { AppTab, User, DailyLog, HabitKey, HabitDefinition } from './types';
 import Header from './components/Header';
 import HabitTracker from './components/HabitTracker';
@@ -107,6 +108,7 @@ const App: React.FC = () => {
       <Header user={user} activeTab={activeTab} setActiveTab={setActiveTab} onLogout={handleLogout} />
       
       <main className="max-w-4xl mx-auto px-6 py-10">
+        <Analytics />
         {activeTab === AppTab.TRACKER && <HabitTracker habits={habits} onSave={handleSaveLog} logs={logs} />}
         {activeTab === AppTab.DASHBOARD && <Dashboard habits={habits} logs={logs} user={user} />}
         {activeTab === AppTab.COMMUNITY && <Community user={user} />}
