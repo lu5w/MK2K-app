@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { AppTab, User, DailyLog, HabitKey, HabitDefinition } from './types';
 import Header from './components/Header';
 import HabitTracker from './components/HabitTracker';
@@ -141,6 +142,8 @@ const App: React.FC = () => {
           </button>
         ))}
       </nav>
+
+      <SpeedInsights />
     </div>
   );
 };
